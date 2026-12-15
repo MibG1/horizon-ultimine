@@ -1,0 +1,11 @@
+/target
+/.horizon
+/target/
+/.horizon/
+*.bak
+*.log
+*.zip
+*.dll
+*.exe
+.env
+.env.*
