@@ -1,330 +1,66 @@
-\# Horizon Ultimine
+# Horizon Ultimine
 
+**1.1.0 · WebAssembly · Horizon API 0.2 · MIT · MibG1**
 
+[English](#english) · [Português](#português) · [Releases](https://github.com/MibG1/horizon-ultimine/releases) · [Changelog](CHANGELOG.md)
 
-A native vein mining mod for Horizon, written in Rust and inspired by FTB Ultimine.
+## English
 
+Hold the Ultimine key (grave accent by default) while mining. The white outline and counter show which blocks you will break. Hold **Shift + Ultimine** and scroll to switch modes. Press **F8** to enter a limit from 1 to 512 blocks. You can rebind the activation key in Controls.
 
+| Mode | Selection |
+| --- | --- |
+| Shapeless | Connected blocks of the same type |
+| Small Tunnel | Straight 1×1 passage |
+| Small Square | One 3×3 layer |
+| Large Square | Repeated 3×3 layers up to the total block limit |
+| Escape Tunnel | Ascending staircase |
+| Mining Tunnel | Descending staircase |
 
-\*\*Version:\*\* 1.0.0  
+The limit counts blocks across the whole selection. For example, 36 blocks allow four complete 3×3 layers in solid terrain. Mining runs in batches of up to 32 blocks per tick. Both bare hands and tools consume hunger. Tools also lose durability. Normal harvest requirements still apply, so breaking stone by hand yields no cobblestone. Drops and XP gather at the starting point.
 
-\*\*Game version:\*\* 26.3  
+### Install the WASM package
 
-\*\*Developer:\*\* MibG1  
+1. Close the game. Use a separate Horizon instance for testing. The native and WASM editions share the ID `horizon_ultimine`. Keep only one edition active per instance.
+2. Place the WASM `.hmod` in the instance's `horizon-mods/` folder beside the game's `options.txt`.
+3. In `horizon-mods.txt` beside `options.txt`, add or update the line `mod.horizon_ultimine:true`. Keep other entries intact.
+4. Launch the instance and check **Mods** for Horizon Ultimine. Try F8 in a new single-player world.
 
-\*\*License:\*\* MIT
-
-
-
-\## Features
-
-
-
-\- Six mining modes.
-
-\- White block selection outlines.
-
-\- Real-time block counter.
-
-\- Configurable mining limit from 1 to 512 blocks.
-
-\- Customizable keybindings.
-
-\- Persistent configuration.
-
-\- Optimized mining with up to 32 blocks per tick.
-
-\- Centralized item and XP drops.
-
-\- Bare-hand mining support.
-
-\- Hunger and tool durability consumption.
-
-\- Vanilla drop and enchantment mechanics.
-
-
-
-\## Mining Modes
-
-
-
-| Mode | Description |
-
-|---|---|
-
-| Shapeless | Connected blocks of the same type. |
-
-| Small Tunnel | Straight 1×1 tunnel. |
-
-| Small Square | Single-layer 3×3 area. |
-
-| Large Square | 3×3 tunnel with configurable depth limit. |
-
-| Escape Tunnel | Upward diagonal mining. |
-
-| Mining Tunnel | Downward diagonal mining. |
-
-
-
-\## Controls
-
-
-
-| Key | Action |
-
-|---|---|
-
-| Grave Accent (`) | Activate Ultimine |
-
-| Shift + Ultimine + Mouse Scroll | Switch mining modes |
-
-| F8 | Open settings |
-
-
-
-Keybindings can be customized in the game controls.
-
-
-
-\## Compatibility
-
-
-
-\- Horizon API 0.2
-
-\- Game version 26.3
-
-\- Native Rust mod
-
-\- Horizon revision: `7ec3f5b46c2cd06bff377e8080bffef3e7edff19`
-
-\- Mixins revision: `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`
-
-\- Tested on Windows 11.
-
-
-
-\## Installation — Windows
-
-
-
-1\. Install or update Horizon Launcher.
-
-2\. Create a Horizon instance.
-
-3\. Download the source code from GitHub and extract it.
-
-4\. Open PowerShell inside the extracted folder.
-
-5\. Run:
-
-
+The game runs the packaged WebAssembly in a sandbox. Players can use the package without installing Rust. To build from source with the Horizon development tools, run the following from the WASM project root.
 
 ```powershell
-
-\& "$env:LOCALAPPDATA\\Programs\\Horizon Launcher\\horizon-launcher.exe" native-build . --instance "Horizon" --trust-native-code
-
+cargo horizon-mod build --wasm
+cargo horizon-mod check .\target\horizon-mod\horizon_ultimine.hmod
 ```
 
+The experimental WASM build (0.1.0) was tested on Windows 11 with game 26.4.1 and launcher 0.2.124. The SDK revision is pinned in Cargo.toml (7ec3f5b). Multiplayer remains unverified. Check server rules and ask permission before playing online. Anti-cheat systems may flag mass mining.
 
+## Português
 
-Replace `Horizon` with your instance name.
+Segure a tecla do Ultimine (crase por padrão) enquanto minera. O contorno branco mostra a seleção e o contador indica quantos blocos serão quebrados. Segure **Shift + Ultimine** e gire a roda do mouse para trocar de modo. Pressione **F8** para digitar um limite de 1 a 512 blocos. Você pode trocar a tecla de ativação em Controles.
 
+| Modo | Seleção |
+| --- | --- |
+| Shapeless | Blocos conectados do mesmo tipo |
+| Small Tunnel | Túnel reto de 1×1 |
+| Small Square | Uma camada de 3×3 |
+| Large Square | Camadas de 3×3 até o limite total de blocos |
+| Escape Tunnel | Escada para cima |
+| Mining Tunnel | Escada para baixo |
 
+O limite vale para a seleção inteira. Por exemplo, 36 blocos permitem quatro camadas completas de 3×3 em terreno sólido. O mod quebra até 32 blocos por tick. Minerar com a mão vazia ou com ferramenta consome fome. As ferramentas também perdem durabilidade. As regras de coleta continuam valendo. Quebrar pedra com a mão, por exemplo, não rende pedregulho. Os itens e a experiência se concentram no ponto inicial.
 
-6\. Wait for the compilation to finish.
+### Instalação do pacote WASM
 
-7\. Launch the compiled version through Horizon Launcher.
+1. Feche o jogo. Use uma instância separada para testar. As versões nativa e WASM usam o mesmo ID `horizon_ultimine`. Mantenha apenas uma delas ativa por instância.
+2. Coloque o `.hmod` WASM na subpasta `horizon-mods/` da pasta da instância que contém o arquivo `options.txt`.
+3. Em `horizon-mods.txt`, ao lado de `options.txt`, adicione ou atualize a linha `mod.horizon_ultimine:true`. Preserve as outras entradas.
+4. Abra a instância, confira se Horizon Ultimine aparece em **Mods** e teste o F8 em um mundo novo no modo solo.
 
+O jogo executa o WebAssembly em ambiente isolado. Quem usa o pacote pronto pode jogar sem instalar Rust. Para compilar a partir do código-fonte, execute os dois comandos da seção em inglês na raiz do projeto WASM com as ferramentas de desenvolvimento do Horizon.
 
+A versão experimental WASM (0.1.0) foi testada no Windows 11 com o jogo 26.4.1 e o launcher 0.2.124. O Cargo.toml fixa a revisão do SDK em 7ec3f5b. O multiplayer ainda não foi validado. Confira as regras do servidor e peça autorização antes de jogar online. Sistemas antitrapaça podem sinalizar a mineração em massa.
 
-If the launcher starts the unmodified game, run:
+## Credits / Créditos
 
-
-
-```powershell
-
-\& "$env:LOCALAPPDATA\\Programs\\Horizon Launcher\\horizon-launcher.exe" play --instance "Horizon" --version "BUILD\_ID"
-
-```
-
-
-
-Replace `BUILD\_ID` with the native build identifier printed after compilation.
-
-
-
-\### Downloads
-
-
-
-https://github.com/MibG1/horizon-ultimine/releases
-
-
-
-\### Important Notes
-
-
-
-\- Native mods run outside a sandbox. Only install native code from trusted sources.
-
-\- The launcher uses its own Rust toolchain.
-
-\- The source-based installation has been successfully tested in a separate Horizon instance using cached SDK tools.
-
-\- Direct installation of the `.hmod` package has not yet been verified.
-
-\- Compatibility with future Horizon updates is not guaranteed.
-
-
-
-\---
-
-
-
-\## Português — Brasil
-
-
-
-Horizon Ultimine é um mod nativo de mineração em massa para Horizon, desenvolvido em Rust e inspirado no FTB Ultimine.
-
-
-
-\### Funcionalidades
-
-
-
-\- Seis modos de mineração.
-
-\- Contorno branco e contador de blocos.
-
-\- Limite configurável de 1 a 512 blocos.
-
-\- Teclas personalizáveis.
-
-\- Configurações salvas automaticamente.
-
-\- Mineração otimizada em lotes de até 32 blocos por tick.
-
-\- Drops e experiência concentrados.
-
-\- Mineração com a mão vazia.
-
-\- Consumo de fome e durabilidade.
-
-\- Respeito às regras originais de drops e encantamentos.
-
-
-
-\### Controles
-
-
-
-\- Crase: ativar Ultimine.
-
-\- Shift + Ultimine + Scroll: trocar modo.
-
-\- F8: abrir configurações.
-
-
-
-\### Instalação — Windows
-
-
-
-1\. Instale ou atualize o Horizon Launcher.
-
-2\. Crie uma instância do Horizon.
-
-3\. Baixe o código-fonte pelo GitHub e extraia o arquivo.
-
-4\. Abra o PowerShell dentro da pasta extraída.
-
-5\. Execute:
-
-
-
-```powershell
-
-\& "$env:LOCALAPPDATA\\Programs\\Horizon Launcher\\horizon-launcher.exe" native-build . --instance "Horizon" --trust-native-code
-
-```
-
-
-
-Substitua `Horizon` pelo nome da sua instância.
-
-
-
-6\. Aguarde a compilação.
-
-7\. Inicie a versão compilada pelo Horizon Launcher.
-
-
-
-Caso o Launcher abra o jogo sem o mod, execute:
-
-
-
-```powershell
-
-\& "$env:LOCALAPPDATA\\Programs\\Horizon Launcher\\horizon-launcher.exe" play --instance "Horizon" --version "BUILD\_ID"
-
-```
-
-
-
-Substitua `BUILD\_ID` pelo identificador da versão nativa informado após a compilação.
-
-
-
-\### Downloads
-
-
-
-https://github.com/MibG1/horizon-ultimine/releases
-
-
-
-\### Observações importantes
-
-
-
-\- Mods nativos executam código sem isolamento. Instale apenas mods de fontes confiáveis.
-
-\- O Launcher utiliza sua própria ferramenta de compilação Rust.
-
-\- A instalação pelo código-fonte foi testada com sucesso em uma instância separada, utilizando ferramentas do SDK em cache.
-
-\- A instalação direta pelo arquivo `.hmod` ainda não foi validada.
-
-\- A compatibilidade com futuras atualizações do Horizon não é garantida.
-
-
-
-\---
-
-
-
-\## Credits
-
-
-
-\- MibG1 — Developer.
-
-\- Horizon Team — Modding API and platform.
-
-\- FTB Ultimine — Original gameplay inspiration.
-
-
-
-This is an independent project and is not officially affiliated with FTB.
-
-
-
-\## License
-
-
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
+Developed by MibG1 using the Horizon API. Independent project inspired by FTB Ultimine, with no official FTB affiliation. [MIT License](LICENSE).

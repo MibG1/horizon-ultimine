@@ -9,3 +9,11 @@
 *.exe
 .env
 .env.*
+
+# Generated WASM files
+/mod.wasm
+*.hmod
+
+# Private signing keys
+*.key
+*.pem
